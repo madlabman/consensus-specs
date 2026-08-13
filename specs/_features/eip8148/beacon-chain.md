@@ -341,6 +341,11 @@ partial withdrawal queue and perform immediate withdrawals. To lower a
 threshold, validators must first request a partial withdrawal, wait for
 processing, then set the desired threshold.
 
+*Note*: Unlike other execution layer triggered requests, a request for a
+validator that is not yet active is processed rather than rejected. This lets a
+validator configure its sweep threshold before activation. Requests for
+validators with an initiated exit are rejected via the exit epoch check.
+
 ```python
 def process_set_sweep_threshold_request(
     state: BeaconState, request: SetSweepThresholdRequest
