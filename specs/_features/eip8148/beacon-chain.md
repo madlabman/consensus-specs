@@ -224,7 +224,9 @@ def get_effective_sweep_threshold(validator: Validator, sweep_threshold: Gwei) -
 #### Modified `add_validator_to_registry`
 
 *Note*: The function `add_validator_to_registry` is modified to initialize the
-item in the `validator_sweep_thresholds` list.
+item in the `validator_sweep_thresholds` list. New validators start with the
+zero threshold, which stands for the validator's max effective balance, so the
+sweep behavior is unchanged until a custom threshold is set.
 
 ```python
 def add_validator_to_registry(
@@ -238,13 +240,7 @@ def add_validator_to_registry(
     set_or_append_list(state.current_epoch_participation, index, ParticipationFlags(0b0000_0000))
     set_or_append_list(state.inactivity_scores, index, Uint64(0))
     # [New in EIP8148]
-    set_or_append_list(
-        state.validator_sweep_thresholds,
-        index,
-        MAX_EFFECTIVE_BALANCE_ELECTRA
-        if has_compounding_withdrawal_credential(validator)
-        else Gwei(0),
-    )
+    set_or_append_list(state.validator_sweep_thresholds, index, Gwei(0))
 ```
 
 ## Beacon chain state transition function
