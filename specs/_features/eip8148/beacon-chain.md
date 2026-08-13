@@ -363,8 +363,6 @@ def process_set_sweep_threshold_request(
         return
     if validator.exit_epoch != FAR_FUTURE_EPOCH:
         return
-    if state.validator_sweep_thresholds[index] == request.threshold:
-        return
     if request.threshold < state.balances[index]:
         return
     if request.threshold % EFFECTIVE_BALANCE_INCREMENT != 0:
@@ -374,6 +372,8 @@ def process_set_sweep_threshold_request(
     if request.threshold > MAX_EFFECTIVE_BALANCE_ELECTRA:
         return
 
+    # A request with a threshold equal to the current one needs no special
+    # handling, since the assignment leaves the state unchanged
     state.validator_sweep_thresholds[index] = request.threshold
 ```
 
